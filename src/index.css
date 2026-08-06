@@ -1,0 +1,302 @@
+/* ============================================================
+   Gondia Tourism — Design Tokens
+   Premium teal & amber system: deep teal for trust and nature,
+   bright aqua for energy, warm amber as the single accent spark.
+   Every stylesheet in this app reads these variables, so retheming
+   here recolors the whole site consistently.
+   ============================================================ */
+:root {
+  /* Colour */
+  --ink: #0b2b28;
+  --forest: #0F766E;
+  --forest-deep: #0b5750;
+  --forest-light: #14B8A6;
+  --gold: #F59E0B;
+  --gold-light: #fbbf24;
+  --ivory: #E6FFFB;
+  --paper: #FFFFFF;
+  --bark: #0b5750;
+  --text: #1a2620;
+  --text-muted: #5c6b62;
+  --line: rgba(15, 54, 46, 0.12);
+  --surface: #F8FAFC;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+  --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #fbbf24 100%);
+  --gradient-hero: linear-gradient(160deg, #0b5750 0%, #0F766E 45%, #14B8A6 100%);
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-blur: blur(16px) saturate(180%);
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Manrope', 'Segoe UI', Arial, sans-serif;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 20px 50px -25px rgba(11, 43, 40, 0.35);
+  --shadow-card: 0 12px 30px -18px rgba(11, 43, 40, 0.28);
+  --shadow-glow: 0 8px 24px -8px rgba(15, 118, 110, 0.45);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+p {
+  line-height: 1.7;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Reusable "eyebrow" label — small caps gold tag used above headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Reusable loading/error states for pages that fetch places/hotels from
+   the API (Tourism, Waterfall, FunParks, NatureWildlife, PlaceDetail,
+   Hotel, HotelDetail, SearchResults). */
+.gt-state {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+
+.gt-state.gt-state-error {
+  color: #b23a3a;
+}
+
+.gt-state-retry {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.gt-state-retry:hover {
+  border-color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Shared premium utilities — used across Home, category pages,
+   detail pages, Navbar, Footer. Keep these page-agnostic.
+   ============================================================ */
+
+/* Glass panel: used on the navbar, filter bars, floating cards */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+/* Generic elevated white card used by destination/hotel cards */
+.gt-card {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.gt-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Gradient text, for hero headlines / stat numbers */
+.gt-gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pill buttons */
+.gt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.gt-btn-primary {
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+
+.gt-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(15, 118, 110, 0.55);
+}
+
+.gt-btn-accent {
+  background: var(--gradient-accent);
+  color: #1a1206;
+  box-shadow: 0 8px 24px -8px rgba(245, 158, 11, 0.5);
+}
+
+.gt-btn-accent:hover {
+  transform: translateY(-2px);
+}
+
+.gt-btn-ghost {
+  background: var(--glass-bg-strong);
+  color: var(--forest);
+  border: 1px solid var(--line);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.gt-btn-ghost:hover {
+  border-color: var(--forest-light);
+  color: var(--forest-deep);
+}
+
+/* Button ripple effect — add class="gt-ripple" and toggle a span on click,
+   or rely on the ::after pseudo for a simple press feedback */
+.gt-btn:active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  animation: gt-ripple 0.5s var(--ease);
+}
+
+@keyframes gt-ripple {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Scroll-reveal animations — paired with the useReveal hook.
+   Elements start hidden/offset and animate in when `.is-visible`
+   is added by the IntersectionObserver. */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.reveal-up { transform: translateY(36px); }
+.reveal-left { transform: translateX(-36px); }
+.reveal-right { transform: translateX(36px); }
+.reveal-scale { transform: scale(0.92); }
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

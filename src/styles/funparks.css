@@ -1,0 +1,5 @@
+/* funparks.css intentionally left minimal — page-level hero, controls,
+   and destination cards now live in styles/category.css so all
+   three places-backed category pages (Waterfall, NatureWildlife,
+   FunParks) share one styling source and stay visually consistent.
+   Keep this file only if this page ever needs a one-off override. */

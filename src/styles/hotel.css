@@ -1,0 +1,268 @@
+.gt-hotel {
+  min-height: 100vh;
+  background: var(--surface);
+}
+
+.gt-hotel .header {
+  position: relative;
+  background: var(--gradient-hero);
+  color: #fff;
+  text-align: center;
+  padding: 90px 20px 76px;
+  overflow: hidden;
+}
+
+.gt-hotel .header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.25), transparent 50%);
+}
+
+.gt-hotel .header::before {
+  content: 'STAY IN GONDIA';
+  position: relative;
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+}
+
+.gt-hotel .header h1 {
+  position: relative;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.gt-hotel .header p {
+  position: relative;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+}
+
+/* ---------- Toolbar ---------- */
+.gt-hotel .hotel-toolbar {
+  width: 90%;
+  max-width: 1200px;
+  margin: -34px auto 0;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+.gt-hotel .hotel-search-wrap {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+}
+
+.gt-hotel .hotel-search-wrap svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.gt-hotel .hotel-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.gt-hotel .hotel-sort-select {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--paper);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.gt-hotel .hotel-empty {
+  width: 90%;
+  max-width: 1200px;
+  margin: 60px auto;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* ---------- Cards ---------- */
+.gt-hotel .hotel-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 56px auto 90px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.gt-hotel .hotel-card {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.gt-hotel .hotel-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-soft);
+}
+
+.gt-hotel .hotel-card-media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.gt-hotel .hotel-card-media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gt-hotel .hotel-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.gt-hotel .hotel-card:hover .hotel-card-media img {
+  transform: scale(1.1);
+}
+
+.gt-hotel .hotel-card-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 43, 40, 0) 55%, rgba(11, 43, 40, 0.55) 100%);
+  pointer-events: none;
+}
+
+.gt-hotel .hotel-card-wishlist {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+}
+
+.gt-hotel .hotel-card-rating-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(8px);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.gt-hotel .hotel-card-rating-badge span {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+.gt-hotel .hotel-content {
+  padding: 22px;
+}
+
+.gt-hotel .hotel-content-link {
+  color: inherit;
+}
+
+.gt-hotel .hotel-content h2 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.gt-hotel .hotel-tagline {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.gt-hotel .hotel-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--forest);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.gt-hotel .hotel-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.gt-hotel .hotel-amenity-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--forest-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.gt-hotel .hotel-amenity-more {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--text-muted);
+}
+
+.gt-hotel .price {
+  color: var(--forest);
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+}
+
+.gt-hotel .price span {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.gt-hotel .hotel-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.gt-hotel .hotel-book-btn {
+  padding: 10px 20px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .gt-hotel .hotel-toolbar {
+    border-radius: var(--radius-lg);
+  }
+}
